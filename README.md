@@ -1,63 +1,133 @@
-# Task Manager
+# Task Manager App
 
-Monorepo with an Express/MongoDB backend and an Expo React Native mobile app.
+A full-stack mobile application for managing projects and tasks.
 
-## MongoDB Atlas Setup
+🔗 **Live API:** https://your-backend.railway.app  
+📱 **Mobile App:** Download APK or scan Expo QR
 
-1. Create a free MongoDB Atlas account at `https://www.mongodb.com/cloud/atlas`.
-2. Create a new project and a free shared cluster.
-3. Create a database user with a username and password.
-4. Add your current IP address in Network Access, or use `0.0.0.0/0` for development only.
-5. Open the cluster connection modal, choose Drivers, and copy the MongoDB connection string.
-6. Replace the username, password, cluster host, and database name in `backend/.env`.
+---
 
-## Environment Variables
+## 🛠️ Tech Stack
 
-Create `backend/.env` from `backend/.env.example`:
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React Native (Expo) |
+| State | Redux Toolkit |
+| Backend | Node.js + Express |
+| Database | MongoDB Atlas |
+| Auth | OTP Email + JWT |
+| API | Axios |
 
-```env
-PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/task-manager?retryWrites=true&w=majority
-JWT_SECRET=replace_with_a_long_random_secret
-SMTP_USER=your_gmail_address@gmail.com
-SMTP_PASS=your_gmail_app_password
-```
+---
 
-For Gmail SMTP, use a Gmail App Password rather than your normal account password.
+## ✨ Features
 
-Create `mobile/.env` from `mobile/.env.example`:
+- 📧 OTP-based email authentication
+- 🔐 JWT session persistence
+- 📁 Create, view, delete projects
+- ✅ Create, complete, delete tasks
+- 📅 Due date support
+- 🌙 Light/Dark mode
+- 🌐 Works on Android, iOS and Web
 
-```env
-EXPO_PUBLIC_API_URL=http://localhost:5000
-```
+---
 
-For a physical device, replace `localhost` with your computer's LAN IP address, for example `http://192.168.1.25:5000`.
+## 🚀 Getting Started
 
-## Run Locally
+### Prerequisites
+- Node.js v18+
+- MongoDB Atlas account
+- Expo Go app (for mobile)
 
-Install backend dependencies and start the API:
-
+### Backend Setup
 ```bash
 cd backend
 npm install
-npm run dev
 ```
 
-Install mobile dependencies and start Expo:
+Create `backend/.env`:
+```
+MONGODB_URI=your_mongodb_atlas_uri
+JWT_SECRET=your_secret_key
+PORT=5000
+SMTP_USER=your_gmail@gmail.com
+SMTP_PASS=your_gmail_app_password
+```
 
+```bash
+npm run dev
+```
+Server runs at `http://localhost:5000`
+
+### Mobile Setup
 ```bash
 cd mobile
 npm install
-npx expo start
 ```
 
-## Build Android APK
-
-From the mobile folder:
+Create `mobile/.env`:
+```
+EXPO_PUBLIC_API_URL=http://YOUR_PC_IP:5000
+```
 
 ```bash
-cd mobile
-npx eas build -p android --profile preview
+npx expo start
 ```
+- Press `w` → opens in browser
+- Scan QR with Expo Go → opens on phone
 
-Make sure EAS is configured for the Expo project before running the build command.
+---
+
+## 📡 API Endpoints
+
+### Auth
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/auth/request-otp | Send OTP to email |
+| POST | /api/auth/verify-otp | Verify OTP, get JWT |
+
+### Projects
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/projects | Get all projects |
+| POST | /api/projects | Create project |
+| DELETE | /api/projects/:id | Delete project |
+
+### Tasks
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/tasks?projectId=X | Get tasks |
+| POST | /api/tasks | Create task |
+| PATCH | /api/tasks/:id | Update status |
+| DELETE | /api/tasks/:id | Delete task |
+
+---
+
+## 📁 Project Structure
+
+task-manager/
+├── backend/
+│   ├── controllers/     # Route handlers
+│   ├── middleware/      # JWT auth
+│   ├── models/          # Mongoose schemas
+│   ├── routes/          # Express routes
+│   └── server.js
+└── mobile/
+├── components/      # Reusable UI
+├── screens/         # App screens
+├── services/        # Axios API
+└── store/
+└── slices/      # Redux slices
+---
+
+## 💡 Design Decisions
+
+- **OTP auth** — simpler and more secure than passwords for demo
+- **MongoDB** — flexible schema for rapid development
+- **Redux Toolkit** — clean and scalable state management
+- **Separated styles** — `.styles.js` files keep components clean
+
+---
+
+## 👨‍💻 Author
+Vinay — Built as part of a web developer assignment
