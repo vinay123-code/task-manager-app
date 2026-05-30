@@ -2,9 +2,6 @@
 
 A full-stack mobile application for managing projects and tasks.
 
-🔗 **Live API:** https://your-backend.railway.app  
-📱 **Mobile App:** Download APK or scan Expo QR
-
 ---
 
 ## 🛠️ Tech Stack
